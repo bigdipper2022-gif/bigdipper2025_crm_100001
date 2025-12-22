@@ -1,1 +1,19 @@
+package com.example.crm
 
+data class CrmUiState(
+    val isRunning: Boolean = false,
+    val isRealSendMode: Boolean = false,
+    val serviceStatus: String = "중지됨",
+    val smsFeatureAvailable: Boolean = true,
+
+    val dailySentCount: Int = 0,
+    val dailySendLimit: Int = 0,
+    val monthlySentCount: Int = 0,
+    val monthlySendLimit: Int = 0,
+
+    val pricePerUnitInput: String = "",
+    val formattedPricePerUnit: String = "0원",
+    val pricePerPallet: Int = 0,
+
+    val logs: String = ""
+)
