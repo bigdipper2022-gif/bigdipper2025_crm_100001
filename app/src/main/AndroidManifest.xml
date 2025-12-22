@@ -21,7 +21,7 @@
         tools:targetApi="31">
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.example.crm.ui.MainActivity"
             android:exported="true"
             android:label="(주)빅디퍼 CRM"
             android:theme="@style/Theme.주빅디퍼CRM">
@@ -33,13 +33,13 @@
 
         <!-- Foreground Service for sending messages -->
         <service
-            android:name=".AutoSendService"
+            android:name="com.example.crm.service.AutoSendService"
             android:foregroundServiceType="dataSync"
             android:exported="false" />
 
         <!-- BroadcastReceiver to start the service on boot -->
         <receiver
-            android:name=".BootReceiver"
+            android:name="com.example.crm.BootReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>

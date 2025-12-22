@@ -1,4 +1,4 @@
-package com.example.crm
+package com.example.crm.data
 
 import android.content.Context
 import android.content.SharedPreferences

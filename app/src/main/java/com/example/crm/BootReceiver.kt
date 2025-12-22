@@ -5,32 +5,29 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.util.Log
+import com.example.crm.data.PolicyStore
+import com.example.crm.service.AutoSendService
 
 class BootReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        // We only care about the boot completed event
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
-            Log.i("BootReceiver", "Boot completed event received. Starting AutoSendService...")
+            Log.i("BootReceiver", "부팅 완료 감지. 서비스 상태를 확인합니다.")
+            val policyStore = PolicyStore(context)
+            val shouldStartService = policyStore.policyState.value.isServiceRunning
 
-            val serviceIntent = Intent(context, AutoSendService::class.java).apply {
-                // To keep it simple, we can decide if we want to auto-start the service on boot.
-                // For now, let's always start it in a 'stopped' state, relying on the user to press 'Start'.
-                // Or, we can add a setting later to control this behavior.
-                // For this implementation, we will NOT automatically start the sending process,
-                // but we will start the service in the foreground so the user knows it's ready.
-                // Let's call startForegroundService to be safe on modern Android versions.
-                // We will start the service but not the sending job itself.
-                // The user will need to open the app and press start.
-            }
-            // Starting the service on boot is a sensitive operation.
-            // A better approach is to set an alarm to start it, or let the user start it.
-            // However, to meet the spec of "restarting on boot", we start it.
-            // We won't pass ACTION_START, so the service just starts and waits.
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                context.startForegroundService(serviceIntent)
+            if (shouldStartService) {
+                Log.i("BootReceiver", "서비스가 실행 중 상태였으므로, 자동 발송 서비스를 다시 시작합니다.")
+                val serviceIntent = Intent(context, AutoSendService::class.java).apply {
+                    action = AutoSendService.ACTION_START
+                }
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    context.startForegroundService(serviceIntent)
+                } else {
+                    context.startService(serviceIntent)
+                }
             } else {
-                context.startService(serviceIntent)
+                Log.i("BootReceiver", "서비스가 중지 상태였으므로, 아무것도 하지 않습니다.")
             }
         }
     }
